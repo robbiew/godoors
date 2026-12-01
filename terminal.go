@@ -48,13 +48,21 @@ func GetTermSize() (int, int) {
 			return h, w
 		}
 	}
-	h, w, ok := probeTerminal(true)
+	h, w, ok := ProbeTermSize()
 	if !ok {
 		// couldn't detect, so fall back to the classic 80x25 terminal:
 		// 25 rows (height) by 80 columns (width).
 		return defaultH, defaultW
 	}
 	return h, w
+}
+
+// ProbeTermSize queries the caller over the active door input and output.
+// Use this when the BBS PTY can report a saved size instead of the actual
+// terminal size. It returns rows, columns and whether the caller answered.
+// Keystrokes received during the probe remain available to the door.
+func ProbeTermSize() (rows, columns int, ok bool) {
+	return probeTerminal(true)
 }
 
 // IsCTerm reports whether the caller's terminal identifies as CTerm,
