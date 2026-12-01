@@ -58,7 +58,7 @@ func TestProbeDetectsCTermAndKeepsKeys(t *testing.T) {
 	}()
 	var h, w int
 	var ok bool
-	out := captureStdout(t, func() { h, w, ok = probeTerminal(true) })
+	out := captureStdout(t, func() { h, w, ok = ProbeTermSize() })
 	if !strings.Contains(out, "\x1b[6n") || !strings.Contains(out, "\x1b[c") {
 		t.Fatalf("probe queries not sent: %q", out)
 	}
